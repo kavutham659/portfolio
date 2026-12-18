@@ -1,0 +1,544 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact | Siva - Creative Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Outfit', sans-serif;
+}
+
+body {
+    background: #080d12;
+    color: white;
+}
+
+/* NAVBAR */
+.navbar {
+    padding: 25px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #ffffff15;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: 800;
+    color: white;
+    text-decoration: none;
+}
+
+.logo span {
+    color: #14b8a6;
+}
+
+nav {
+    display: flex;
+    gap: 35px;
+}
+
+nav a {
+    color: #aaa;
+    text-decoration: none;
+    font-size: 14px;
+    transition: .3s;
+}
+
+nav a:hover,
+nav a.active {
+    color: #14b8a6;
+}
+
+.nav-btn {
+    color: white;
+    background: #0f766e;
+    padding: 12px 22px;
+    border-radius: 8px;
+    text-decoration: none;
+}
+
+.menu-btn {
+    display: none;
+    background: none;
+    color: white;
+    border: none;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+/* CONTACT */
+.contact-container {
+    width: 85%;
+    max-width: 1200px;
+    margin: auto;
+    padding: 90px 0;
+}
+
+.heading {
+    text-align: center;
+    margin-bottom: 65px;
+}
+
+.heading p {
+    color: #14b8a6;
+    font-size: 13px;
+    letter-spacing: 4px;
+    font-weight: 700;
+}
+
+.heading h1 {
+    font-size: clamp(45px, 7vw, 75px);
+    margin: 18px 0;
+}
+
+.heading h1 span {
+    color: #14b8a6;
+}
+
+.heading small {
+    color: #999;
+    font-size: 16px;
+}
+
+/* CONTACT GRID */
+.contact-grid {
+    display: grid;
+    grid-template-columns: .8fr 1.2fr;
+    gap: 50px;
+}
+
+/* LEFT */
+.contact-info {
+    padding: 35px;
+    background: linear-gradient(145deg, #111d25, #0b1219);
+    border: 1px solid #ffffff15;
+    border-radius: 18px;
+}
+
+.contact-info h2 {
+    font-size: 27px;
+    margin-bottom: 18px;
+}
+
+.contact-info h2 span {
+    color: #14b8a6;
+}
+
+.contact-info > p {
+    color: #999;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 35px;
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin: 25px 0;
+}
+
+.info-icon {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    background: #14b8a61a;
+    border: 1px solid #14b8a633;
+    color: #14b8a6;
+    border-radius: 12px;
+    font-size: 20px;
+}
+
+.info-item h3 {
+    font-size: 15px;
+    margin-bottom: 5px;
+}
+
+.info-item p,
+.info-item a {
+    color: #999;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.social-section {
+    margin-top: 45px;
+    border-top: 1px solid #ffffff15;
+    padding-top: 25px;
+}
+
+.social-section h3 {
+    margin-bottom: 18px;
+    font-size: 16px;
+}
+
+.social-links {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.social-links a {
+    text-decoration: none;
+    color: #14b8a6;
+    padding: 10px 15px;
+    border: 1px solid #14b8a633;
+    border-radius: 8px;
+    font-size: 12px;
+    transition: .3s;
+}
+
+.social-links a:hover {
+    background: #0f766e;
+    color: white;
+}
+
+/* FORM */
+.contact-form {
+    padding: 40px;
+    background: #ffffff08;
+    border: 1px solid #ffffff15;
+    border-radius: 18px;
+}
+
+.contact-form h2 {
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+.contact-form h2 span {
+    color: #14b8a6;
+}
+
+.contact-form > p {
+    color: #999;
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.input-group {
+    margin-bottom: 22px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 10px;
+    color: #ddd;
+}
+
+.input-group input,
+.input-group textarea {
+    width: 100%;
+    padding: 15px;
+    background: #101820;
+    border: 1px solid #ffffff20;
+    border-radius: 8px;
+    outline: none;
+    color: white;
+    font-size: 14px;
+    transition: .3s;
+}
+
+.input-group input:focus,
+.input-group textarea:focus {
+    border-color: #14b8a6;
+}
+
+.input-group textarea {
+    height: 150px;
+    resize: vertical;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 16px;
+    background: #0f766e;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.submit-btn:hover {
+    background: #14b8a6;
+    transform: translateY(-3px);
+}
+
+.success-message {
+    display: none;
+    margin-top: 20px;
+    padding: 15px;
+    background: #14b8a61a;
+    border: 1px solid #14b8a6;
+    color: #14b8a6;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 14px;
+}
+
+/* FOOTER */
+footer {
+    padding: 25px 8%;
+    display: flex;
+    justify-content: space-between;
+    color: #888;
+    border-top: 1px solid #ffffff15;
+    font-size: 13px;
+}
+
+/* RESPONSIVE */
+@media(max-width: 850px) {
+    .navbar {
+        padding: 20px 5%;
+    }
+
+    nav {
+        display: none;
+        position: absolute;
+        top: 75px;
+        left: 0;
+        width: 100%;
+        padding: 25px;
+        background: #101820;
+        flex-direction: column;
+        text-align: center;
+        z-index: 10;
+    }
+
+    nav.show {
+        display: flex;
+    }
+
+    .nav-btn {
+        display: none;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 550px) {
+    .contact-container {
+        width: 90%;
+        padding: 60px 0;
+    }
+
+    .contact-form {
+        padding: 25px 18px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    footer {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <a href="index.html" class="logo">SIVA<span>.</span></a>
+
+    <nav id="navMenu">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="skills.html">Skills</a>
+        <a href="projects.html">Projects</a>
+        <a href="contact.html" class="active">Contact</a>
+    </nav>
+
+    <a href="contact.html" class="nav-btn">Let's Talk ↗</a>
+    <button class="menu-btn" id="menuBtn">☰</button>
+</header>
+
+<main class="contact-container">
+
+    <section class="heading">
+        <p>GET IN TOUCH</p>
+        <h1>Contact <span>Me.</span></h1>
+        <small>Have a project or opportunity? Let's connect and talk.</small>
+    </section>
+
+    <section class="contact-grid">
+
+        <div class="contact-info">
+
+            <h2>Let's Start a <span>Conversation.</span></h2>
+
+            <p>
+                I'm always interested in learning new things,
+                connecting with people and exploring opportunities
+                in the IT field.
+            </p>
+
+            <div class="info-item">
+                <div class="info-icon">✉</div>
+                <div>
+                    <h3>Email</h3>
+                    <p>kavuthamsiva073@gmail.com</p>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-icon">⌘</div>
+                <div>
+                    <h3>GitHub</h3>
+                    <a href="https://github.com/KAVUTHAM659" target="_blank">Visit GitHub Profile ↗</a>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-icon">in</div>
+                <div>
+                    <h3>LinkedIn</h3>
+                    <a href="https://www.linkedin.com/in/kavutham-siva-963353398?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank">Visit LinkedIn Profile ↗</a>
+                </div>
+            </div>
+
+            <div class="social-section">
+                <h3>Connect With Me</h3>
+                <div class="social-links">
+                    <a href="https://github.com/KAVUTHAM659" target="_blank">GITHUB ↗</a>
+                    <a href="https://www.linkedin.com/in/kavutham-siva-963353398?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank">LINKEDIN ↗</a>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="contact-form">
+
+            <h2>Send Me a <span>Message.</span></h2>
+            <p>Fill out the form below to get in touch.</p>
+
+            <form id="contactForm">
+
+                <div class="form-row">
+                    <div class="input-group">
+                        <label>Your Name</label>
+                        <input type="text" id="name" placeholder="Enter your name" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Your Email</label>
+                        <input type="email" id="email" placeholder="Enter your email" required>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Subject</label>
+                    <input type="text" id="subject" placeholder="Enter subject" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Your Message</label>
+                    <textarea id="message" placeholder="Write your message..." required></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    Send Message ↗
+                </button>
+
+                <div class="success-message" id="successMessage">
+                    Thank you! Your message is ready to send.
+                </div>
+
+            </form>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 Siva. All Rights Reserved.</p>
+    <p>Designed with Passion.</p>
+</footer>
+
+<script>
+const menuBtn = document.getElementById("menuBtn");
+const navMenu = document.getElementById("navMenu");
+
+menuBtn.addEventListener("click", () => {
+    navMenu.classList.toggle("show");
+    menuBtn.innerHTML = navMenu.classList.contains("show") ? "✕" : "☰";
+});
+
+document.querySelectorAll("#navMenu a").forEach(link => {
+    link.addEventListener("click", () => {
+        navMenu.classList.remove("show");
+        menuBtn.innerHTML = "☰";
+    });
+});
+
+const contactForm = document.getElementById("contactForm");
+
+contactForm.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const subject = document.getElementById("subject").value.trim();
+    const message = document.getElementById("message").value.trim();
+
+    if (!name || !email || !subject || !message) {
+        alert("Please fill all the fields.");
+        return;
+    }
+
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!emailPattern.test(email)) {
+        alert("Please enter a valid email address.");
+        return;
+    }
+
+    const mailLink = "mailto:your-email@example.com"
+        + "?subject=" + encodeURIComponent(subject)
+        + "&body=" + encodeURIComponent(
+            "Name: " + name +
+            "\nEmail: " + email +
+            "\n\nMessage:\n" + message
+        );
+
+    document.getElementById("successMessage").style.display = "block";
+    document.getElementById("successMessage").textContent =
+        "Your email application will open to send this message.";
+
+    window.location.href = mailLink;
+});
+</script>
+
+</body>
+</html>

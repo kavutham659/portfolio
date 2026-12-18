@@ -1,0 +1,414 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skills | Siva - Creative Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Outfit', sans-serif;
+}
+
+body {
+    background: #080d12;
+    color: #fff;
+}
+
+/* NAVBAR */
+.navbar {
+    padding: 25px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #ffffff15;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: 800;
+    color: white;
+    text-decoration: none;
+}
+
+.logo span {
+    color: #14b8a6;
+}
+
+nav {
+    display: flex;
+    gap: 35px;
+}
+
+nav a {
+    color: #aaa;
+    text-decoration: none;
+    font-size: 14px;
+    transition: .3s;
+}
+
+nav a:hover,
+nav a.active {
+    color: #14b8a6;
+}
+
+.nav-btn {
+    color: white;
+    background: #0f766e;
+    padding: 12px 22px;
+    border-radius: 8px;
+    text-decoration: none;
+}
+
+.menu-btn {
+    display: none;
+    background: none;
+    color: white;
+    border: none;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+/* SKILLS HEADER */
+.skills-container {
+    width: 85%;
+    max-width: 1200px;
+    margin: auto;
+    padding: 90px 0;
+}
+
+.heading {
+    text-align: center;
+    margin-bottom: 75px;
+}
+
+.heading p {
+    color: #14b8a6;
+    font-size: 13px;
+    letter-spacing: 4px;
+    font-weight: 700;
+}
+
+.heading h1 {
+    font-size: clamp(45px, 7vw, 75px);
+    margin: 18px 0;
+}
+
+.heading h1 span {
+    color: #14b8a6;
+}
+
+.heading small {
+    color: #999;
+    font-size: 16px;
+}
+
+/* SKILL CARDS */
+.skill-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.skill-card {
+    position: relative;
+    padding: 35px 30px;
+    background: linear-gradient(145deg, #111d25, #0b1219);
+    border: 1px solid #ffffff15;
+    border-radius: 18px;
+    overflow: hidden;
+    transition: .4s ease;
+}
+
+.skill-card::before {
+    content: "";
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    background: #14b8a6;
+    filter: blur(100px);
+    opacity: 0;
+    right: -50px;
+    bottom: -50px;
+    transition: .4s;
+}
+
+.skill-card:hover {
+    transform: translateY(-10px);
+    border-color: #14b8a6;
+    box-shadow: 0 15px 40px #14b8a615;
+}
+
+.skill-card:hover::before {
+    opacity: .4;
+}
+
+.skill-icon {
+    width: 65px;
+    height: 65px;
+    display: grid;
+    place-items: center;
+    border-radius: 15px;
+    background: #14b8a61a;
+    color: #14b8a6;
+    font-size: 25px;
+    font-weight: 800;
+    margin-bottom: 25px;
+    border: 1px solid #14b8a633;
+}
+
+.skill-number {
+    color: #14b8a6;
+    font-size: 12px;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+.skill-card h2 {
+    font-size: 23px;
+    margin: 12px 0;
+}
+
+.skill-card p {
+    color: #999;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.skill-tag {
+    display: inline-block;
+    margin-top: 22px;
+    padding: 7px 14px;
+    background: #14b8a612;
+    border-radius: 20px;
+    color: #14b8a6;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+/* BOTTOM SECTION */
+.learning-section {
+    margin-top: 100px;
+    padding: 60px 30px;
+    text-align: center;
+    background: linear-gradient(120deg, #0f766e25, #14b8a608);
+    border: 1px solid #14b8a633;
+    border-radius: 20px;
+}
+
+.learning-section h2 {
+    font-size: 35px;
+    margin-bottom: 18px;
+}
+
+.learning-section h2 span {
+    color: #14b8a6;
+}
+
+.learning-section p {
+    color: #aaa;
+    line-height: 1.8;
+    max-width: 650px;
+    margin: auto;
+}
+
+/* FOOTER */
+footer {
+    padding: 25px 8%;
+    display: flex;
+    justify-content: space-between;
+    color: #888;
+    border-top: 1px solid #ffffff15;
+    font-size: 13px;
+}
+
+/* RESPONSIVE */
+@media(max-width: 850px) {
+    .navbar {
+        padding: 20px 5%;
+    }
+
+    nav {
+        display: none;
+        position: absolute;
+        top: 75px;
+        left: 0;
+        width: 100%;
+        padding: 25px;
+        background: #101820;
+        flex-direction: column;
+        text-align: center;
+        z-index: 10;
+    }
+
+    nav.show {
+        display: flex;
+    }
+
+    .nav-btn {
+        display: none;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .skill-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 550px) {
+    .skills-container {
+        width: 90%;
+        padding: 60px 0;
+    }
+
+    .skill-grid {
+        grid-template-columns: 1fr;
+    }
+
+    footer {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <a href="index.html" class="logo">SIVA<span>.</span></a>
+
+    <nav id="navMenu">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="skills.html" class="active">Skills</a>
+        <a href="projects.html">Projects</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+
+    <a href="contact.html" class="nav-btn">Let's Talk ↗</a>
+    <button class="menu-btn" id="menuBtn">☰</button>
+</header>
+
+<main class="skills-container">
+
+    <section class="heading">
+        <p>MY EXPERTISE</p>
+        <h1>Technical <span>Skills.</span></h1>
+        <small>My skills, knowledge and technologies I'm working with.</small>
+    </section>
+
+    <section class="skill-grid">
+
+        <div class="skill-card">
+            <div class="skill-icon">☕</div>
+            <span class="skill-number">01 / PROGRAMMING</span>
+            <h2>Java</h2>
+            <p>Understanding Java programming fundamentals, syntax and basic programming concepts.</p>
+            <span class="skill-tag">PROGRAMMING</span>
+        </div>
+
+        <div class="skill-card">
+            <div class="skill-icon">5</div>
+            <span class="skill-number">02 / WEB TECHNOLOGY</span>
+            <h2>HTML</h2>
+            <p>Creating structured web pages using HTML tags, elements and semantic structure.</p>
+            <span class="skill-tag">WEB STRUCTURE</span>
+        </div>
+
+        <div class="skill-card">
+            <div class="skill-icon">MS</div>
+            <span class="skill-number">03 / OFFICE TOOLS</span>
+            <h2>MS Office</h2>
+            <p>Using Microsoft Word, Excel and PowerPoint for documents, spreadsheets and presentations.</p>
+            <span class="skill-tag">PRODUCTIVITY</span>
+        </div>
+
+        <div class="skill-card">
+            <div class="skill-icon">WD</div>
+            <span class="skill-number">04 / DEVELOPMENT</span>
+            <h2>Web Development</h2>
+            <p>Building attractive, responsive and user-friendly websites with modern web technologies.</p>
+            <span class="skill-tag">WEB DESIGN</span>
+        </div>
+
+        <div class="skill-card">
+            <div class="skill-icon">3</div>
+            <span class="skill-number">05 / WEB DESIGN</span>
+            <h2>CSS</h2>
+            <p>Designing beautiful website layouts using colors, typography, animations and responsive styling.</p>
+            <span class="skill-tag">STYLING</span>
+        </div>
+
+        <div class="skill-card">
+            <div class="skill-icon">JS</div>
+            <span class="skill-number">06 / PROGRAMMING</span>
+            <h2>JavaScript</h2>
+            <p>Adding interactive elements, dynamic features and functionality to web pages.</p>
+            <span class="skill-tag">INTERACTIVITY</span>
+        </div>
+
+    </section>
+
+    <section class="learning-section">
+        <h2>Always Learning. <span>Always Growing.</span></h2>
+        <p>
+            I believe that learning never stops. I continuously
+            improve my technical knowledge, explore new technologies
+            and develop my skills through practical projects.
+        </p>
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 Siva. All Rights Reserved.</p>
+    <p>Designed with Passion.</p>
+</footer>
+
+<script>
+const menuBtn = document.getElementById("menuBtn");
+const navMenu = document.getElementById("navMenu");
+
+menuBtn.addEventListener("click", () => {
+    navMenu.classList.toggle("show");
+    menuBtn.innerHTML = navMenu.classList.contains("show") ? "✕" : "☰";
+});
+
+document.querySelectorAll("#navMenu a").forEach(link => {
+    link.addEventListener("click", () => {
+        navMenu.classList.remove("show");
+        menuBtn.innerHTML = "☰";
+    });
+});
+
+const cards = document.querySelectorAll(".skill-card");
+
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.style.opacity = "1";
+            entry.target.style.transform = "translateY(0)";
+            observer.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.15 });
+
+cards.forEach(card => {
+    card.style.opacity = "0";
+    card.style.transform = "translateY(30px)";
+    observer.observe(card);
+});
+</script>
+
+</body>
+</html>

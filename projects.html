@@ -1,0 +1,515 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projects | Siva - Creative Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Outfit', sans-serif;
+}
+
+body {
+    background: #080d12;
+    color: white;
+}
+
+/* NAVBAR */
+.navbar {
+    padding: 25px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #ffffff15;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: 800;
+    color: white;
+    text-decoration: none;
+}
+
+.logo span {
+    color: #14b8a6;
+}
+
+nav {
+    display: flex;
+    gap: 35px;
+}
+
+nav a {
+    color: #aaa;
+    text-decoration: none;
+    font-size: 14px;
+    transition: .3s;
+}
+
+nav a:hover,
+nav a.active {
+    color: #14b8a6;
+}
+
+.nav-btn {
+    color: white;
+    background: #0f766e;
+    padding: 12px 22px;
+    border-radius: 8px;
+    text-decoration: none;
+}
+
+.menu-btn {
+    display: none;
+    background: none;
+    color: white;
+    border: none;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+/* PROJECTS */
+.projects-container {
+    width: 85%;
+    max-width: 1200px;
+    margin: auto;
+    padding: 90px 0;
+}
+
+.heading {
+    text-align: center;
+    margin-bottom: 65px;
+}
+
+.heading p {
+    color: #14b8a6;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 4px;
+}
+
+.heading h1 {
+    font-size: clamp(45px, 7vw, 75px);
+    margin: 18px 0;
+}
+
+.heading h1 span {
+    color: #14b8a6;
+}
+
+.heading small {
+    color: #999;
+    font-size: 16px;
+}
+
+/* PROJECT GRID */
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+}
+
+.project-card {
+    background: linear-gradient(145deg, #111d25, #0b1219);
+    border: 1px solid #ffffff15;
+    border-radius: 18px;
+    overflow: hidden;
+    transition: .4s;
+}
+
+.project-card:hover {
+    transform: translateY(-8px);
+    border-color: #14b8a6;
+    box-shadow: 0 15px 40px #14b8a615;
+}
+
+.project-preview {
+    height: 220px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #123b3b, #101c29);
+}
+
+.preview-content {
+    text-align: center;
+    transition: .4s;
+}
+
+.project-card:hover .preview-content {
+    transform: scale(1.1);
+}
+
+.preview-icon {
+    font-size: 65px;
+    margin-bottom: 10px;
+}
+
+.preview-content h3 {
+    font-size: 20px;
+    letter-spacing: 2px;
+}
+
+.project-number {
+    position: absolute;
+    top: 20px;
+    left: 22px;
+    color: #14b8a6;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.project-info {
+    padding: 28px;
+}
+
+.project-category {
+    color: #14b8a6;
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+.project-info h2 {
+    font-size: 24px;
+    margin: 12px 0;
+}
+
+.project-info p {
+    color: #999;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.tech-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 22px 0;
+}
+
+.tech-tags span {
+    padding: 7px 13px;
+    background: #14b8a615;
+    border: 1px solid #14b8a625;
+    color: #14b8a6;
+    font-size: 11px;
+    border-radius: 20px;
+}
+
+.project-link {
+    display: inline-block;
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.project-link:hover {
+    color: #14b8a6;
+}
+
+/* BOTTOM */
+.project-cta {
+    margin-top: 90px;
+    padding: 55px 25px;
+    text-align: center;
+    border: 1px solid #14b8a633;
+    border-radius: 20px;
+    background: linear-gradient(120deg, #0f766e25, #14b8a608);
+}
+
+.project-cta h2 {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.project-cta h2 span {
+    color: #14b8a6;
+}
+
+.project-cta p {
+    color: #aaa;
+    margin-bottom: 25px;
+    line-height: 1.7;
+}
+
+.github-btn {
+    display: inline-block;
+    background: #0f766e;
+    color: white;
+    padding: 14px 25px;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: .3s;
+}
+
+.github-btn:hover {
+    background: #14b8a6;
+    transform: translateY(-4px);
+}
+
+/* FOOTER */
+footer {
+    padding: 25px 8%;
+    display: flex;
+    justify-content: space-between;
+    color: #888;
+    border-top: 1px solid #ffffff15;
+    font-size: 13px;
+}
+
+/* RESPONSIVE */
+@media(max-width: 850px) {
+    .navbar {
+        padding: 20px 5%;
+    }
+
+    nav {
+        display: none;
+        position: absolute;
+        top: 75px;
+        left: 0;
+        width: 100%;
+        padding: 25px;
+        background: #101820;
+        flex-direction: column;
+        text-align: center;
+        z-index: 10;
+    }
+
+    nav.show {
+        display: flex;
+    }
+
+    .nav-btn {
+        display: none;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .project-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 550px) {
+    .projects-container {
+        width: 90%;
+        padding: 60px 0;
+    }
+
+    footer {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <a href="index.html" class="logo">SIVA<span>.</span></a>
+
+    <nav id="navMenu">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="skills.html">Skills</a>
+        <a href="projects.html" class="active">Projects</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+
+    <a href="contact.html" class="nav-btn">Let's Talk ↗</a>
+    <button class="menu-btn" id="menuBtn">☰</button>
+</header>
+
+<main class="projects-container">
+
+    <section class="heading">
+        <p>MY RECENT WORK</p>
+        <h1>My <span>Projects.</span></h1>
+        <small>Creative ideas transformed into digital experiences.</small>
+    </section>
+
+    <section class="project-grid">
+
+        <div class="project-card">
+            <div class="project-preview">
+                <span class="project-number">01 / 06</span>
+                <div class="preview-content">
+                    <div class="preview-icon">🌿</div>
+                    <h3>HEALTHCARE</h3>
+                </div>
+            </div>
+            <div class="project-info">
+                <span class="project-category">WEB APPLICATION</span>
+                <h2>Siddha & Ayurveda Healthcare</h2>
+                <p>A healthcare management website for patient registration, doctor management, appointments and medicine information.</p>
+                <div class="tech-tags">
+                    <span>HTML</span><span>CSS</span><span>JavaScript</span><span>PHP</span>
+                </div>
+                <a href="#" class="project-link">Project Details ↗</a>
+            </div>
+        </div>
+
+        <div class="project-card">
+            <div class="project-preview">
+                <span class="project-number">02 / 06</span>
+                <div class="preview-content">
+                    <div class="preview-icon">🛒</div>
+                    <h3>E-COMMERCE</h3>
+                </div>
+            </div>
+            <div class="project-info">
+                <span class="project-category">ONLINE SHOPPING</span>
+                <h2>E-Commerce Website</h2>
+                <p>An online shopping platform concept with product listings, shopping cart and a user-friendly interface.</p>
+                <div class="tech-tags">
+                    <span>HTML</span><span>CSS</span><span>JavaScript</span><span>Python</span>
+                </div>
+                <a href="#" class="project-link">Project Details ↗</a>
+            </div>
+        </div>
+
+        <div class="project-card">
+            <div class="project-preview">
+                <span class="project-number">03 / 06</span>
+                <div class="preview-content">
+                    <div class="preview-icon">👨‍💻</div>
+                    <h3>PORTFOLIO</h3>
+                </div>
+            </div>
+            <div class="project-info">
+                <span class="project-category">PERSONAL WEBSITE</span>
+                <h2>Personal Portfolio</h2>
+                <p>A professional portfolio website showcasing personal information, technical skills and projects.</p>
+                <div class="tech-tags">
+                    <span>HTML</span><span>CSS</span><span>JavaScript</span>
+                </div>
+                <a href="#" class="project-link">Project Details ↗</a>
+            </div>
+        </div>
+
+        <div class="project-card">
+            <div class="project-preview">
+                <span class="project-number">04 / 06</span>
+                <div class="preview-content">
+                    <div class="preview-icon">🚆</div>
+                    <h3>TRAIN SIMULATOR</h3>
+                </div>
+            </div>
+            <div class="project-info">
+                <span class="project-category">SIMULATION PROJECT</span>
+                <h2>Tamil Nadu Train Simulator</h2>
+                <p>A train journey simulation concept featuring Tamil Nadu railway routes, stations and travel experiences.</p>
+                <div class="tech-tags">
+                    <span>HTML</span><span>CSS</span><span>JavaScript</span>
+                </div>
+                <a href="#" class="project-link">Project Details ↗</a>
+            </div>
+        </div>
+
+        <div class="project-card">
+            <div class="project-preview">
+                <span class="project-number">05 / 06</span>
+                <div class="preview-content">
+                    <div class="preview-icon">🎂</div>
+                    <h3>BIRTHDAY WEBSITE</h3>
+                </div>
+            </div>
+            <div class="project-info">
+                <span class="project-category">CREATIVE WEBSITE</span>
+                <h2>Birthday Celebration Website</h2>
+                <p>A creative multi-page birthday website with memories, personalized messages and interactive sections.</p>
+                <div class="tech-tags">
+                    <span>HTML</span><span>CSS</span><span>JavaScript</span>
+                </div>
+                <a href="#" class="project-link">Project Details ↗</a>
+            </div>
+        </div>
+
+        <div class="project-card">
+            <div class="project-preview">
+                <span class="project-number">06 / 06</span>
+                <div class="preview-content">
+                    <div class="preview-icon">📋</div>
+                    <h3>STUDENT SYSTEM</h3>
+                </div>
+            </div>
+            <div class="project-info">
+                <span class="project-category">MANAGEMENT SYSTEM</span>
+                <h2>Student Management System</h2>
+                <p>A simple student management concept for organizing student details and academic information.</p>
+                <div class="tech-tags">
+                    <span>HTML</span><span>CSS</span><span>JavaScript</span>
+                </div>
+                <a href="#" class="project-link">Project Details ↗</a>
+            </div>
+        </div>
+
+    </section>
+
+    <section class="project-cta">
+        <h2>Want to See More <span>Work?</span></h2>
+        <p>Explore my GitHub profile to discover my coding journey and projects.</p>
+        <a href="https://github.com/KAVUTHAM659" target="_blank" class="github-btn">Visit My GitHub ↗</a>
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 Siva. All Rights Reserved.</p>
+    <p>Designed with Passion.</p>
+</footer>
+
+<script>
+const menuBtn = document.getElementById("menuBtn");
+const navMenu = document.getElementById("navMenu");
+
+menuBtn.addEventListener("click", () => {
+    navMenu.classList.toggle("show");
+    menuBtn.innerHTML = navMenu.classList.contains("show") ? "✕" : "☰";
+});
+
+document.querySelectorAll("#navMenu a").forEach(link => {
+    link.addEventListener("click", () => {
+        navMenu.classList.remove("show");
+        menuBtn.innerHTML = "☰";
+    });
+});
+
+const cards = document.querySelectorAll(".project-card");
+
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.style.opacity = "1";
+            entry.target.style.transform = "translateY(0)";
+            observer.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.1 });
+
+cards.forEach(card => {
+    card.style.opacity = "0";
+    card.style.transform = "translateY(30px)";
+    card.style.transition = "opacity .7s ease, transform .7s ease";
+    observer.observe(card);
+});
+</script>
+
+</body>
+</html>

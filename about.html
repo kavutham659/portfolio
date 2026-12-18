@@ -1,0 +1,429 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About | Siva</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Outfit', sans-serif;
+}
+
+body {
+    background: #080d12;
+    color: #fff;
+}
+
+.navbar {
+    width: 100%;
+    padding: 25px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #ffffff12;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: 800;
+    color: white;
+    text-decoration: none;
+}
+
+.logo span {
+    color: #14b8a6;
+}
+
+nav {
+    display: flex;
+    gap: 35px;
+}
+
+nav a {
+    color: #aaa;
+    text-decoration: none;
+    font-size: 14px;
+    transition: .3s;
+}
+
+nav a:hover,
+nav a.active {
+    color: #14b8a6;
+}
+
+.nav-btn {
+    color: white;
+    background: #0f766e;
+    padding: 12px 22px;
+    border-radius: 8px;
+    text-decoration: none;
+}
+
+.menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.about-container {
+    width: 85%;
+    max-width: 1200px;
+    margin: auto;
+    padding: 90px 0;
+}
+
+.about-heading {
+    text-align: center;
+    margin-bottom: 75px;
+}
+
+.section-tag {
+    color: #14b8a6;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.about-heading h1 {
+    font-size: clamp(45px, 7vw, 75px);
+    margin: 15px 0;
+}
+
+.about-heading h1 span,
+.about-text h2 span,
+.about-quote h2 span {
+    color: #14b8a6;
+}
+
+.about-subtitle {
+    color: #999;
+}
+
+.about-content {
+    display: grid;
+    grid-template-columns: .85fr 1.15fr;
+    align-items: center;
+    gap: 80px;
+}
+
+.about-image {
+    position: relative;
+    max-width: 380px;
+    margin: auto;
+    padding: 12px;
+    border: 1px solid #14b8a655;
+    border-radius: 25px;
+}
+
+.about-image img {
+    width: 100%;
+    height: 430px;
+    object-fit: cover;
+    border-radius: 18px;
+}
+
+.image-label {
+    position: absolute;
+    bottom: 30px;
+    left: 25px;
+    background: #080d12e8;
+    color: #14b8a6;
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-size: 11px;
+}
+
+.about-small {
+    color: #14b8a6;
+    letter-spacing: 3px;
+    font-weight: 700;
+}
+
+.about-text h2 {
+    font-size: 40px;
+    line-height: 1.3;
+    margin: 20px 0;
+}
+
+.about-text p {
+    color: #aaa;
+    font-size: 15px;
+    line-height: 1.9;
+    margin-bottom: 17px;
+}
+
+.primary-btn {
+    display: inline-block;
+    margin-top: 15px;
+    background: #0f766e;
+    color: white;
+    text-decoration: none;
+    padding: 15px 25px;
+    border-radius: 8px;
+    transition: .3s;
+}
+
+.primary-btn:hover {
+    background: #14b8a6;
+    transform: translateY(-4px);
+}
+
+.about-info {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-top: 100px;
+}
+
+.info-card {
+    padding: 30px;
+    background: #ffffff08;
+    border: 1px solid #ffffff15;
+    border-radius: 16px;
+    transition: .3s;
+}
+
+.info-card:hover {
+    transform: translateY(-8px);
+    border-color: #14b8a6;
+}
+
+.info-card span {
+    color: #14b8a6;
+    font-weight: 700;
+}
+
+.info-card h3 {
+    font-size: 22px;
+    margin: 18px 0 10px;
+}
+
+.info-card p {
+    color: #999;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.about-quote {
+    text-align: center;
+    margin-top: 110px;
+    padding: 60px 20px;
+    border-top: 1px solid #ffffff15;
+}
+
+.about-quote h2 {
+    font-size: 45px;
+    line-height: 1.4;
+}
+
+.about-quote p {
+    color: #999;
+    margin-top: 15px;
+}
+
+footer {
+    padding: 25px 8%;
+    display: flex;
+    justify-content: space-between;
+    color: #888;
+    border-top: 1px solid #ffffff15;
+    font-size: 13px;
+}
+
+@media(max-width: 850px) {
+    .navbar {
+        padding: 20px 5%;
+    }
+
+    nav {
+        display: none;
+        position: absolute;
+        top: 75px;
+        left: 0;
+        width: 100%;
+        padding: 25px;
+        background: #101820;
+        flex-direction: column;
+        text-align: center;
+        z-index: 10;
+    }
+
+    nav.show {
+        display: flex;
+    }
+
+    .nav-btn {
+        display: none;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .about-content {
+        grid-template-columns: 1fr;
+        gap: 45px;
+    }
+
+    .about-text {
+        text-align: center;
+    }
+
+    .about-info {
+        grid-template-columns: 1fr;
+        margin-top: 65px;
+    }
+}
+
+@media(max-width: 480px) {
+    .about-container {
+        width: 90%;
+        padding: 60px 0;
+    }
+
+    .about-image img {
+        height: 350px;
+    }
+
+    .about-text h2 {
+        font-size: 30px;
+    }
+
+    .about-quote h2 {
+        font-size: 32px;
+    }
+
+    footer {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <a href="index.html" class="logo">KAVUTHAM<span>.</span></a>
+
+    <nav id="navMenu">
+        <a href="index.html">Home</a>
+        <a href="about.html" class="active">About</a>
+        <a href="skills.html">Skills</a>
+        <a href="projects.html">Projects</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+
+    <a href="contact.html" class="nav-btn">Let's Talk ↗</a>
+    <button class="menu-btn" id="menuBtn">☰</button>
+</header>
+
+<main class="about-container">
+
+    <section class="about-heading">
+        <p class="section-tag">GET TO KNOW ME</p>
+        <h1>About <span>Me.</span></h1>
+        <p class="about-subtitle">
+            A little introduction about who I am and what I love to do.
+        </p>
+    </section>
+
+    <section class="about-content">
+
+        <div class="about-image">
+            <img src="logo.jpg" alt="Siva Profile">
+            <div class="image-label">CREATIVE MIND ✦</div>
+        </div>
+
+        <div class="about-text">
+            <p class="about-small">HELLO THERE!</p>
+
+            <h2>I'm Kavutham Siva, an <span>Aspiring Web Developer.</span></h2>
+
+            <p>
+                I'm a Bachelor of Computer Applications (BCA) student
+                with a strong interest in web development and modern technologies.
+            </p>
+
+            <p>
+                I enjoy creating attractive, user-friendly and responsive
+                websites using HTML, CSS and JavaScript. I love learning
+                new technologies and improving my technical skills.
+            </p>
+
+            <p>
+                My goal is to become a skilled IT professional,
+                build creative digital solutions and grow continuously
+                in the technology field.
+            </p>
+
+            <a href="projects.html" class="primary-btn">
+                Explore My Projects ↗
+            </a>
+        </div>
+
+    </section>
+
+    <section class="about-info">
+
+        <div class="info-card">
+            <span>01</span>
+            <h3>Education</h3>
+            <p>Bachelor of Computer Applications</p>
+        </div>
+
+        <div class="info-card">
+            <span>02</span>
+            <h3>Interest</h3>
+            <p>Web Development & Technology</p>
+        </div>
+
+        <div class="info-card">
+            <span>03</span>
+            <h3>Career Goal</h3>
+            <p>Become a Professional IT Developer</p>
+        </div>
+
+    </section>
+
+    <section class="about-quote">
+        <h2>Always Learning.<br><span>Always Growing.</span></h2>
+        <p>Every project is a new opportunity to improve.</p>
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 Siva. All Rights Reserved.</p>
+    <p>Designed with Passion.</p>
+</footer>
+
+<script>
+const menuBtn = document.getElementById("menuBtn");
+const navMenu = document.getElementById("navMenu");
+
+menuBtn.addEventListener("click", () => {
+    navMenu.classList.toggle("show");
+    menuBtn.innerHTML = navMenu.classList.contains("show") ? "✕" : "☰";
+});
+
+document.querySelectorAll("#navMenu a").forEach(link => {
+    link.addEventListener("click", () => {
+        navMenu.classList.remove("show");
+        menuBtn.innerHTML = "☰";
+    });
+});
+</script>
+
+</body>
+</html>
